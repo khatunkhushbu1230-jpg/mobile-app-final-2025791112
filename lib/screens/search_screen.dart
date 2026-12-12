@@ -23,7 +23,14 @@ class _SearchScreenState extends State<SearchScreen> {
   Future<void> searchMeals() async {
     final searchText = searchController.text.trim();
 
-    if (searchText.isEmpty) return;
+   if (searchText.isEmpty) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(
+      content: Text('Please enter a recipe name to search.'),
+    ),
+  );
+  return;
+}
 
     setState(() {
       isLoading = true;
