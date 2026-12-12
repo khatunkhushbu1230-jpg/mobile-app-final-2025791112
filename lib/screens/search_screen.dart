@@ -166,7 +166,18 @@ class _SearchScreenState extends State<SearchScreen> {
                                           );
                                         },
                                       ),
-                                      title: Text(meal.name),
+                                      title: Text(
+                                      meal.name,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    subtitle: Text(
+                                      '${meal.category} • ${meal.area}',
+                                      style: TextStyle(
+                                        color: Theme.of(context).colorScheme.secondary,
+                                      ),
+                                    ),
                                       trailing: const Icon(
                                         Icons.arrow_forward_ios,
                                         size: 16,
