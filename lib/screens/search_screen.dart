@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import '../models/meal.dart';
 import '../services/meal_api.dart';
@@ -32,7 +33,6 @@ class _SearchScreenState extends State<SearchScreen> {
     });
 
     try {
-      // Search recipes directly using TheMealDB API
       final result = await MealApi.searchMeals(searchText);
 
       if (!mounted) return;
@@ -52,6 +52,17 @@ class _SearchScreenState extends State<SearchScreen> {
     }
   }
 
+  void clearSearch() {
+    searchController.clear();
+
+    setState(() {
+      meals = [];
+      hasSearched = false;
+      errorMessage = '';
+      isLoading = false;
+    });
+  }
+
   @override
   void dispose() {
     searchController.dispose();
@@ -65,7 +76,6 @@ class _SearchScreenState extends State<SearchScreen> {
         title: const Text('Search Recipes'),
         centerTitle: true,
       ),
-
       body: Column(
         children: [
           Padding(
@@ -76,8 +86,8 @@ class _SearchScreenState extends State<SearchScreen> {
                 hintText: 'Search for a recipe...',
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: IconButton(
-                  icon: const Icon(Icons.arrow_forward),
-                  onPressed: searchMeals,
+                  icon: const Icon(Icons.clear),
+                  onPressed: clearSearch,
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -86,13 +96,11 @@ class _SearchScreenState extends State<SearchScreen> {
               onSubmitted: (_) => searchMeals(),
             ),
           ),
-
           Expanded(
             child: isLoading
                 ? const Center(
                     child: CircularProgressIndicator(),
                   )
-
                 : errorMessage.isNotEmpty
                     ? Center(
                         child: Column(
@@ -111,21 +119,18 @@ class _SearchScreenState extends State<SearchScreen> {
                           ],
                         ),
                       )
-
                     : !hasSearched
                         ? const Center(
                             child: Text(
                               'Search for your favorite recipes!',
                             ),
                           )
-
                         : meals.isEmpty
                             ? const Center(
                                 child: Text(
                                   'No recipes found.',
                                 ),
                               )
-
                             : ListView.builder(
                                 itemCount: meals.length,
                                 itemBuilder: (context, index) {
@@ -154,14 +159,11 @@ class _SearchScreenState extends State<SearchScreen> {
                                           );
                                         },
                                       ),
-
                                       title: Text(meal.name),
-
                                       trailing: const Icon(
                                         Icons.arrow_forward_ios,
                                         size: 16,
                                       ),
-
                                       onTap: () {
                                         Navigator.push(
                                           context,
